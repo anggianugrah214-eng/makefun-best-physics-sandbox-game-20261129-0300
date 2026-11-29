@@ -1,0 +1,138 @@
+/* Tumbleworks page: a dark frame around the bright sandbox, so the toolbar
+   and the game both read at a glance in a screenshot. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #1c2530;
+  color: #e8eef4;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.topbar {
+  width: 1280px;
+  max-width: 100vw;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  background: #232f3d;
+  border-bottom: 2px solid #31414f;
+}
+
+.brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.brand-mark { color: #ffd94d; font-size: 20px; }
+.brand-name { font-weight: 800; letter-spacing: 2px; font-size: 19px; }
+.brand-sub { color: #9fb0c0; font-size: 13px; }
+
+.challenge-box { display: flex; align-items: center; gap: 8px; }
+.challenge-box label { color: #9fb0c0; font-size: 13px; }
+.challenge-box select {
+  background: #31414f;
+  color: #e8eef4;
+  border: 1px solid #4a5d6e;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.score-box { display: flex; gap: 14px; margin-left: auto; font-weight: 700; white-space: nowrap; }
+.score-box #challenge-name { color: #ffd94d; }
+
+.controls { display: flex; gap: 6px; }
+
+button {
+  background: #31414f;
+  color: #e8eef4;
+  border: 1px solid #4a5d6e;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover { background: #3d4f61; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.active {
+  background: #ffd94d;
+  color: #232a33;
+  border-color: #ffd94d;
+  font-weight: 700;
+}
+
+.stage {
+  width: 1280px;
+  max-width: 100vw;
+  line-height: 0;
+  background: #7ec3ee;
+}
+.stage canvas {
+  width: 1280px;
+  max-width: 100vw;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.toolbar {
+  width: 1280px;
+  max-width: 100vw;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 12px;
+  background: #232f3d;
+  border-top: 2px solid #31414f;
+  flex-wrap: wrap;
+}
+.toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+.swatch.wood { background: #b07a3e; }
+.swatch.steel { background: #9aa7b5; }
+.swatch.rope { background: #d8c08a; border-radius: 8px; }
+.swatch.ball { background: #e4572e; border-radius: 8px; }
+.swatch.crate { background: #c98f4a; }
+.swatch.balloon { background: #e85d75; border-radius: 8px; }
+.swatch.bomb { background: #2b2f36; border-radius: 8px; }
+.swatch.erase { background: #dc3c28; }
+
+.helpbar {
+  width: 1280px;
+  max-width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 14px 10px;
+  color: #9fb0c0;
+  font-size: 13px;
+}
+.helpbar .keys { white-space: nowrap; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

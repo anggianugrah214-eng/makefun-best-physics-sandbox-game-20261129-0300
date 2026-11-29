@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▣</span>
+    <span class="brand-name">TUMBLEWORKS</span>
+    <span class="brand-sub">physics sandbox</span>
+  </div>
+  <div class="challenge-box">
+    <label for="challenge">Challenge</label>
+    <select id="challenge"></select>
+    <button id="btn-start" type="button">Start challenge</button>
+  </div>
+  <div class="score-box">
+    <span id="score">Score 0</span>
+    <span id="challenge-name">Free Play</span>
+  </div>
+  <div class="controls">
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-gravity" type="button">Gravity: Down</button>
+    <button id="btn-wind" type="button">Wind: Off</button>
+    <button id="btn-slowmo" type="button">Slow-mo: Off</button>
+    <button id="btn-sound" type="button">Sound: On</button>
+    <button id="btn-clear" type="button">Clear</button>
+  </div>
+</header>
+<main class="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Tumbleworks physics sandbox"></canvas>
+</main>
+<nav class="toolbar" aria-label="Build tools">
+  <button type="button" data-tool="grab" title="Grab and drag parts (1)">✋ Grab</button>
+  <button type="button" data-tool="wood" title="Drag to place a wooden beam (2)"><span class="swatch wood"></span>Wood</button>
+  <button type="button" data-tool="steel" title="Drag to place a steel beam (3)"><span class="swatch steel"></span>Steel</button>
+  <button type="button" data-tool="rope" title="Drag to hang a rope (4)"><span class="swatch rope"></span>Rope</button>
+  <button type="button" data-tool="ball" title="Click to drop a bouncy ball (5)"><span class="swatch ball"></span>Ball</button>
+  <button type="button" data-tool="crate" title="Click to drop a crate (6)"><span class="swatch crate"></span>Crate</button>
+  <button type="button" data-tool="balloon" title="Click to release a balloon (7)"><span class="swatch balloon"></span>Balloon</button>
+  <button type="button" data-tool="bomb" title="Click to plant a bomb (8)"><span class="swatch bomb"></span>Bomb</button>
+  <button type="button" data-tool="erase" title="Click or drag to remove parts (9)"><span class="swatch erase"></span>Erase</button>
+</nav>
+<footer class="helpbar">
+  <span id="hint">Build anything. Beams snap when they strain — watch them glow red first.</span>
+  <span class="keys">Keys: 1–9 tools · G gravity · W wind · P pause · R reset</span>
+</footer>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
